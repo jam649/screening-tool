@@ -16,7 +16,7 @@ def require_new_destination(destination: Path) -> None:
         raise FileExistsError("Destination already exists; choose a new output path")
 
 
-def write_private_artifact(artifact: "ExportArtifact", destination: Path) -> None:
+def write_private_artifact(artifact: ExportArtifact, destination: Path) -> None:
     """A destination never exposes partial bytes; an existing file always wins."""
     require_new_destination(destination)
     destination.parent.mkdir(parents=True, exist_ok=True, mode=0o700)

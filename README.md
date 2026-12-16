@@ -16,7 +16,7 @@ Install Docker with Compose, then:
 git clone https://github.com/Jam649/screening-tool.git
 cd screening-tool
 # Generate once. The subshell refuses to replace an existing .env and creates it private.
-(umask 077; set -o noclobber; docker run --rm python:3.12-slim-bookworm@sha256:34386ef0cb081344d7ec1c103ba398e6e9f64e9ab3a1509accc92a4e24a07258 python -c 'import base64,secrets; print("SCREENING_TOOL_SECRET_KEY="+base64.urlsafe_b64encode(secrets.token_bytes(32)).decode())' > .env)
+(umask 077; set -o noclobber; docker run --rm python:3.14-slim-bookworm@sha256:b295aff0442bf828c71e01c8e6f4eab2076635fd84acc31099132efda6baffb7 python -c 'import base64,secrets; print("SCREENING_TOOL_SECRET_KEY="+base64.urlsafe_b64encode(secrets.token_bytes(32)).decode())' > .env)
 docker compose up --build -d --wait
 ```
 
@@ -176,7 +176,7 @@ Application code lives in `backend/` and `frontend/`; frozen public/synthetic in
 
 ## Development checks
 
-Use Python 3.12 and `uv` 0.11.31 or newer, Node 22.12+ and npm:
+Use Python 3.14 and `uv` 0.11.31 or newer, Node 22.12+ and npm:
 
 ```bash
 cd backend
