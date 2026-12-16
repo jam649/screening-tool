@@ -2,7 +2,7 @@
 
 Read `README.md` and the applicable public research and connector contracts under `docs/research/`. When present locally, the maintainer's `docs/design-v1.md` and `docs/plans/implementation.md` supply additional working context. Follow local shared agent instructions when provided by the maintainer.
 
-- Python 3.12, FastAPI, SQLite, SQLAlchemy/Alembic; React 18, Vite, TypeScript.
+- Python 3.14, FastAPI, SQLite, SQLAlchemy/Alembic; React 18, Vite, TypeScript.
 - Deterministic matching works without AI. Jev and local Laya are optional adjudicators, never candidate generators.
 - CSV, QuickBooks Online, and Business Central are the only v1 connectors. One Compose service and one data volume.
 - Multi-user Admin/Reviewer, encrypted secrets, immutable audit trail, soft-deleted parties, retention never below five years and disabled by default.

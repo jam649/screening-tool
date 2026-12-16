@@ -108,7 +108,7 @@ class NameBounds:
             )
         return found
 
-    def party(self, party: PartyFeatures, listings: list[Listing]) -> "PartyBounds":
+    def party(self, party: PartyFeatures, listings: list[Listing]) -> PartyBounds:
         lefts = {key.text: key for name in party.names for key in map(self.key, name.variants)}
         return PartyBounds(self, list(lefts.values()), listings)
 
@@ -134,9 +134,15 @@ class PartyBounds:
             integer=True,
         )
         many = len(lefts) > 1
-        self.sort_max = list(map(max, *self.sorts)) if many else self.sorts[0] if lefts else []
+        self.sort_max = (
+            list(map(max, *self.sorts, strict=False)) if many else self.sorts[0] if lefts else []
+        )
         self.overlap_max = (
-            list(map(max, *self.overlaps)) if many else self.overlaps[0] if lefts else []
+            list(map(max, *self.overlaps, strict=False))
+            if many
+            else self.overlaps[0]
+            if lefts
+            else []
         )
         # token_set_ratio is read from the sorted-token ratio unless a listing
         # key shares a token with, or either side repeats one of, the party's keys.
@@ -153,7 +159,9 @@ class PartyBounds:
                 self.shared_spans[index] = first, len(self.shared)
         texts_shared = [key_texts[column] for column in self.shared]
         self.sets = score_rows(texts, texts_shared, fuzz.token_set_ratio)
-        self.set_max = list(map(max, *self.sets)) if many else self.sets[0] if lefts else []
+        self.set_max = (
+            list(map(max, *self.sets, strict=False)) if many else self.sets[0] if lefts else []
+        )
 
     def ceilings(self) -> list[float | None]:
         """A ceiling on every name comparison between the party and each listing.

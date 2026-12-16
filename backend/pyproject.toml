@@ -6,7 +6,7 @@ build-backend = "hatchling.build"
 name = "screening-tool"
 version = "0.1.0"
 description = "Self-hosted Consolidated Screening List monitoring"
-requires-python = ">=3.12,<3.13"
+requires-python = ">=3.14,<3.15"
 dependencies = [
     "alembic==1.20.0",
     "apscheduler==3.11.3",
@@ -36,7 +36,7 @@ dependencies = [
 dev = [
     "mypy==2.4.0",
     "pip-audit==2.10.1",
-    "pypdf==6.20.1",
+    "pypdf==6.21.4",
     "pytest==9.1.1",
     "pytest-cov==7.1.0",
     "ruff==0.17.0",
@@ -58,13 +58,13 @@ addopts = "-q --tb=short"
 
 [tool.ruff]
 line-length = 100
-target-version = "py312"
+target-version = "py314"
 
 [tool.ruff.lint]
 select = ["E", "F", "I", "UP", "B"]
 
 [tool.mypy]
 plugins = ["pydantic.mypy"]
-python_version = "3.12"
+python_version = "3.14"
 ignore_missing_imports = true
 check_untyped_defs = true

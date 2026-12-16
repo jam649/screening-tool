@@ -191,7 +191,7 @@ class CandidateIndex:
                 hits: set[str] = set()
                 for choice in admitted(variant, others, row):
                     hits.update(self.full_index[choice])
-                ceilings = map(max, ratio_row, map(mul, repeat(0.95), sort_row))
+                ceilings = map(max, ratio_row, map(mul, repeat(0.95), sort_row), strict=False)
                 possible = set(compress(range(low, high), map(could_admit, ceilings)))
                 possible.update(
                     position

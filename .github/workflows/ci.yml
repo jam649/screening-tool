@@ -18,7 +18,7 @@ jobs:
       - uses: astral-sh/setup-uv@1c37ad07a6a961277cf70c0d37d6f313000f5884 # v10.3.0
         with:
           version: "0.11.31"
-          python-version: "3.12"
+          python-version: "3.14"
           enable-cache: true
       - working-directory: backend
         run: uv sync --frozen --extra dev
@@ -315,7 +315,7 @@ jobs:
           persist-credentials: false
       - name: Generate the key exactly once using README instructions
         run: |
-          (umask 077; set -o noclobber; docker run --rm python:3.12-slim-bookworm@sha256:34386ef0cb081344d7ec1c103ba398e6e9f64e9ab3a1509accc92a4e24a07258 python -c 'import base64,secrets; print("SCREENING_TOOL_SECRET_KEY="+base64.urlsafe_b64encode(secrets.token_bytes(32)).decode())' > .env)
+          (umask 077; set -o noclobber; docker run --rm python:3.14-slim-bookworm@sha256:b295aff0442bf828c71e01c8e6f4eab2076635fd84acc31099132efda6baffb7 python -c 'import base64,secrets; print("SCREENING_TOOL_SECRET_KEY="+base64.urlsafe_b64encode(secrets.token_bytes(32)).decode())' > .env)
           python3 -c 'from datetime import datetime,timezone; print("TZ=Etc/GMT"+format(datetime.now(timezone.utc).hour-12, "+d"))' >> .env
       - name: Build and start a fresh README installation
         run: docker compose -p screening-tool-readme up --build -d --wait
